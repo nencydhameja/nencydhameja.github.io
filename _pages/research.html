@@ -228,6 +228,8 @@ author_profile: true
     }
 
     .pdf-link:hover { text-decoration: underline; }
+    .paper-footer a.pdf-link, .paper-footer a.pdf-link:visited { color: #800000; text-decoration: none; }
+    .paper-footer a.pdf-link:hover { text-decoration: underline; }
 
     @media (max-width: 600px) {
       .jmp-card { padding: 1rem; }
@@ -251,9 +253,11 @@ author_profile: true
     <h4 class="paper-title">When Does Crime Enter House Prices? Evidence from Chicago</h4>
     <p class="research-q">Why do some localized crime shocks affect housing prices while others do not?</p>
     <button class="abstract-toggle" onclick="toggle(this)" data-show="Abstract">Hide</button>
-    <div class="abstract-text open">I estimate how crime affects housing prices in Chicago. Although homebuyers presumably care about crime, I find that most offenses have a near-zero effect on sale prices or rents. I argue that this is because of limited information: crime only changes buyers&rsquo; valuations if they learn of an incident and revise their expectations about future exposure. First, price effects are hyperlocal even though the predictive value of crimes is not. Second, price effects strengthen with agents&rsquo; local experience. Third, even within an offense, the effect depends on where at the property the incident occurred. These patterns are consistent with buyers responding to incidents they learn about rather than to the crime those incidents forecast.</div>
-    <div class="paper-footer">
+    <div class="abstract-text open">I estimate how crime affects house prices in Chicago. Although homebuyers presumably care about crime, I find that only four of twenty-two offenses (homicide, burglary, narcotics, and vandalism) reduce home sale prices. I argue that limited information may help explain this pattern: crime affects prices only if buyers learn of an incident and update their beliefs about future crime. Three findings are consistent with this interpretation. First, price effects of crime are hyperlocal even though the predictability of crime is not. Second, these effects vary with incident visibility; for instance, burglary and narcotics discounts are concentrated among incidents at a home&rsquo;s frontage, not those inside the dwelling. Third, asking prices respond more to nearby crime when listing agents have more local experience. Crime also affects transactions beyond closing prices: some offenses lower asking prices or raise withdrawals without detectable closing-price discounts. House-price discounts alone may therefore understate homebuyers&rsquo; willingness to pay to avoid crime.</div>
+    <div class="paper-footer" style="gap:8px">
       <a class="pdf-link" href="/files/Dhameja_Crime_House_Prices.pdf" target="_blank" rel="noopener">PDF</a>
+      <span style="color:#b4b2a9;font-size:13px">|</span>
+      <a class="pdf-link" href="/assets/projects/jmp/" target="_blank" rel="noopener">Interactive Results</a>
     </div>
     {% comment %} Fields/Methods rows hidden per request (restorable)
     <div class="tag-row" style="margin-top: 10px;">
@@ -434,6 +438,7 @@ author_profile: true
   </div>
 
   <div class="status-heading">Work in Progress</div>
+  <div class="paper-group"> <!-- CHANGED 2026-12-02: one panel for all Work in Progress items (was: crime-maps card outside the box) -->
 
   <!-- ADDED 2026-11-13: crime-maps paper (moved from research-copy after review) -->
   <div class="paper-card">
@@ -445,7 +450,6 @@ author_profile: true
     <button class="abstract-toggle" onclick="toggle(this)">About</button>
     <div class="abstract-text">Trulia launched crime maps for Chicago in 2011; Realtor.com removed its crime maps in late 2021 and Trulia in early 2022. Using Chicago home sales matched to geocoded crime incidents, this paper studies whether these changes in what buyers see altered how crime is reflected in house prices.</div>
   </div>
-  <div class="paper-group">
 
 
   <div class="paper-card">
