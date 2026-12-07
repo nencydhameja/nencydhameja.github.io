@@ -123,7 +123,7 @@ author_profile: true
 
 <section class="cv-section">
   <h2>Fields</h2>
-  <div><strong>Primary:</strong> Urban and Regional Economics; Applied Microeconomics</div>
+  <div><strong>Primary:</strong> Applied Microeconomics; Urban and Regional Economics</div> <!-- CHANGED 2026-12-07: was Urban and Regional Economics; Applied Microeconomics -->
   <div><strong>Secondary:</strong> Applied Econometrics; Labor Economics; Computational Economics</div>
 </section>
 
