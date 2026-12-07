@@ -69,7 +69,7 @@ Prior to my Ph.D., I pursued an Executive MBA in Singapore and earned a Bachelor
 <!-- Fields: Applied Microeconomics — Urban Economics, Behavioral Economics, Labor Economics -->
 <!--<p><strong>Fields</strong>: Applied Microeconomics - Urban Economics, Economics of Education, Behavioral Economics, Health Economics </p>-->
 
-<p><strong>Primary fields</strong>: Urban and Regional Economics; Applied Microeconomics <br>
+<p><strong>Primary fields</strong>: Applied Microeconomics; Urban and Regional Economics <br> <!-- CHANGED 2026-12-07: was Urban and Regional Economics; Applied Microeconomics -->
 <strong>Secondary fields</strong>: Applied Econometrics; Labor Economics; Computational Economics </p>
 </div></div>
 
