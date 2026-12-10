@@ -50,7 +50,7 @@ header: false
 
 <!-- <div style="border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem 2rem;"> -->
 
-<p>Hi, I’m Nency Dhameja <em>(pronounced “Nancy”)</em>, a 6th-year Ph.D. candidate in Economics at Binghamton University, State University of New York (SUNY). I am on the 2026–27 job market and expect to complete my Ph.D. in May 2027.</p> <!-- CHANGED 2026-12-09: added job-market sentence -->
+<p>Hi, I’m Nency Dhameja <em>(pronounced “Nancy”)</em>, a 6th-year Ph.D. candidate in Economics at Binghamton University, State University of New York (SUNY). I am on the 2026–27 job market.</p> <!-- CHANGED 2026-12-09: added job-market sentence -->
 <!-- <p>
 My research is centered on causal inference and policy evaluation in applied microeconomics. I study how institutions and local environments shape economic, labor-market, and health outcomes, using modern quasi-experimental methods including difference-in-differences, reweighting and confounding adjustment, and machine learning–augmented causal designs.</p>
 <p>
