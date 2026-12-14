@@ -233,6 +233,8 @@ author_profile: true
   <div>Economics of Poverty and Discrimination (ECON 144), Winter 2026. Sole instructor</div>
   <div class="cv-sub">Teaching Assistant</div>
   <div class="cv-years">
+    <!-- CHANGED 2026-12-14: added 2027 row (Spring 2027 ECON 466, scheduled) -->
+    <span class="cv-yr">2027</span><span>Introduction to Econometrics (ECON 466, Spring, scheduled)</span>
     <span class="cv-yr">2026</span><span>Macroeconomic Theory (ECON 362, Fall, current)<br>Introduction to Econometrics (ECON 466, Fall, current)<br>Economics of Education (ECON 448, Spring)</span>
     <span class="cv-yr">2025</span><span>Behavioral Economics (ECON 483C, Fall)<br>Agent-Based Modeling with Python (ECON 570/670, Spring)</span>
     <span class="cv-yr">2024</span><span>Forecasting (ECON 467, Fall)<br>Introduction to Econometrics (ECON 466, Fall)<br>Econometrics (ECON 616, Spring)</span>
