@@ -133,7 +133,7 @@ author_profile: true
       margin: 0 0 14px;
       border-left: 2px solid #d3d1c7;
       padding-left: 1rem;
-      text-align: justify;
+      text-align: left; /* CHANGED 2026-12-22: was text-align: justify */
     }
 
     .abstract-text {
@@ -143,9 +143,7 @@ author_profile: true
       margin-top: 0.75rem;
       /* CHANGED: removed grey side line on expanded abstracts -> was: border-left: 2px solid #d3d1c7; padding-left: 1rem; */
       display: none;
-      text-align: justify;
-      -webkit-hyphens: auto;
-      hyphens: auto;
+      text-align: left; /* CHANGED 2026-12-22: was text-align: justify; -webkit-hyphens: auto; hyphens: auto; */
     }
 
     .abstract-text.open { display: block; }
@@ -255,7 +253,7 @@ author_profile: true
     <h4 class="paper-title">When Does Crime Enter House Prices? Evidence from Chicago</h4>
     <p class="research-q">Why do some localized crime shocks affect housing prices while others do not?</p>
     <button class="abstract-toggle" onclick="toggle(this)" data-show="Abstract">Hide</button>
-    <div class="abstract-text open">I estimate how crime affects house prices in Chicago. Although homebuyers presumably care about crime, I find that only four of twenty-two offenses (homicide, burglary, narcotics, and vandalism) reduce home sale prices. I argue that limited information may help explain this pattern: crime affects prices only if buyers learn of an incident and update their beliefs about future crime. Three findings are consistent with this interpretation. First, price effects of crime are hyperlocal even though the predictability of crime is not. Second, these effects vary with incident visibility; for instance, burglary and narcotics discounts are concentrated among incidents at a home&rsquo;s frontage, not those inside the dwelling. Third, asking prices respond more to nearby crime when listing agents have more local experience. Crime also affects transactions beyond closing prices: some offenses lower asking prices or raise withdrawals without detectable closing-price discounts. House-price discounts alone may therefore understate homebuyers&rsquo; willingness to pay to avoid crime.</div>
+    <div class="abstract-text open">I estimate how crime affects house prices in Chicago. Although homebuyers presumably care about crime, I find that only four of twenty-two offenses (homicide, burglary, narcotics, and vandalism) reduce home sale prices. I argue that limited information may help explain this pattern: crime affects prices only if buyers learn of an incident and update their beliefs about future exposure. Three findings are consistent with this interpretation. First, price effects of crime are hyperlocal even though the predictability of crime is not. Second, these effects vary with incident visibility; for instance, burglary and narcotics discounts are concentrated among incidents at a home&rsquo;s frontage, not those inside the dwelling. Third, prices respond more to nearby crime when real estate agents have more local experience. Crime also affects transactions beyond closing prices: some offenses lower asking prices or raise withdrawals without detectable closing-price discounts. House-price discounts alone may therefore understate homebuyers&rsquo; willingness to pay to avoid crime.</div>
     <div class="paper-footer" style="gap:8px">
       <a class="pdf-link" href="/files/Dhameja_Crime_House_Prices.pdf" target="_blank" rel="noopener">PDF</a>
       <span style="color:#b4b2a9;font-size:13px">|</span>
