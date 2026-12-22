@@ -135,7 +135,7 @@ robots: noindex, nofollow
       margin: 0 0 14px;
       border-left: 2px solid #d3d1c7;
       padding-left: 1rem;
-      text-align: justify;
+      text-align: left; /* CHANGED 2026-12-22: was text-align: justify */
     }
 
     .abstract-text {
@@ -145,9 +145,7 @@ robots: noindex, nofollow
       margin-top: 0.75rem;
       /* CHANGED: removed grey side line on expanded abstracts -> was: border-left: 2px solid #d3d1c7; padding-left: 1rem; */
       display: none;
-      text-align: justify;
-      -webkit-hyphens: auto;
-      hyphens: auto;
+      text-align: left; /* CHANGED 2026-12-22: was text-align: justify; -webkit-hyphens: auto; hyphens: auto; */
     }
 
     .abstract-text.open { display: block; }
