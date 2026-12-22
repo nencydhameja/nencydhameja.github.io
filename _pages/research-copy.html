@@ -61,10 +61,6 @@ author_profile: true
       box-shadow: 0 1px 3px rgba(26, 26, 24, 0.06);
     }
 
-    .jmp-card .abstract-text, .jmp-card .abstract-visible { border-left: 0; padding-left: 0; } /* ADDED 2026-11-21: was grey 2px inner line next to red bar */
-
-    .jmp-inner { border-left: 3px solid #8B2F1A; padding-left: 1rem; } /* ADDED 2026-11-21: red bar on JMP part only */
-    .jmp-inner .abstract-text, .jmp-inner .abstract-visible { border-left: 0; padding-left: 0; }
     .jmp-pill {
       display: inline-block;
       background: #f5ede9;
@@ -145,8 +141,7 @@ author_profile: true
       color: #5f5e5a;
       line-height: 1.75;
       margin-top: 0.75rem;
-      border-left: 2px solid #d3d1c7;
-      padding-left: 1rem;
+      /* CHANGED: removed grey side line on expanded abstracts -> was: border-left: 2px solid #d3d1c7; padding-left: 1rem; */
       display: none;
       text-align: justify;
       -webkit-hyphens: auto;
@@ -233,6 +228,8 @@ author_profile: true
     }
 
     .pdf-link:hover { text-decoration: underline; }
+    .paper-footer a.pdf-link, .paper-footer a.pdf-link:visited { color: #800000; text-decoration: none; }
+    .paper-footer a.pdf-link:hover { text-decoration: underline; }
 
     @media (max-width: 600px) {
       .jmp-card { padding: 1rem; }
@@ -240,24 +237,48 @@ author_profile: true
     }
     .status-heading { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #672414; font-family: 'Lora', Georgia, serif; margin: 2.3rem 0 1rem; padding-bottom: 0.35rem; border-bottom: 1px solid #d3d1c7; }
   .status-heading:first-of-type { margin-top: 0.3rem; }
-    .keywords { font-size: 12px; color: #888780; margin-top: 10px; line-height: 1.55; }
-  </style>
+  /* one box per group (Publications / Working Papers / Work in Progress), 2026-10-24 */
+  .paper-group { background:#fff; border:0.5px solid #d3d1c7; border-radius:12px; box-shadow:0 1px 3px rgba(26,26,24,0.06); padding:0 1.4rem; margin-bottom:0.75rem; }
+  .paper-group .paper-card { background:none; border:0; border-radius:0; box-shadow:none; padding:1.1rem 0; margin:0; }
+  .paper-group .paper-card + .paper-card { border-top:0.5px solid #e4e2da; }
+  .paper-group .paper-card:hover { border-color:#e4e2da; }
+  @media (max-width: 600px) { .paper-group { padding:0 1rem; } .paper-group .paper-card { padding:1rem 0; } }
+</style>
 </head>
 <body>
 <div class="research-content">
 
-  <!-- RESTRUCTURE 2026-11-20 (staging): research agenda block = intro + JMP + housing work in progress -->
-  <p class="research-intro" style="font-family:'Lora', Georgia, serif;font-size:16.5px;font-weight:400;color:#3d3c38;line-height:1.7;margin:0 0 1.2rem;">My research studies housing, crime, and urban economics using spatial data. I ask how local conditions, such as crime, become reflected in house prices, and what this reveals about how buyers learn about neighborhoods.</p> <!-- CHANGED 2026-11-21: intro moved above the JMP card -->
-  <div class="status-heading">Housing, Crime, and Urban Economics</div> <!-- RESTORED 2026-11-21 (Spatial Economics tried, reverted), now below intro; JMP + 3 WIP in one panel -->
-  <div class="paper-card"> <!-- CHANGED 2026-11-21: one panel for JMP + 3 WIP (was jmp-card + separate WIP panel) -->
-  <div class="jmp-inner">
+  <div class="jmp-card">
     <span class="jmp-pill">Job Market Paper</span>
     <h4 class="paper-title">When Does Crime Enter House Prices? Evidence from Chicago</h4>
     <p class="research-q">Why do some localized crime shocks affect housing prices while others do not?</p>
-    <div class="abstract-text open">I estimate how crime affects house prices in Chicago. Although homebuyers presumably care about crime, I find that only four of twenty-two offenses (homicide, burglary, narcotics, and vandalism) reduce home sale prices. I argue that limited information may help explain this pattern: crime affects prices only if buyers learn of an incident and update their beliefs about future exposure. Three findings are consistent with this interpretation. First, price effects of crime are hyperlocal even though the predictability of crime is not. Second, these effects vary with incident visibility; for instance, burglary and narcotics discounts are concentrated among incidents at a home&rsquo;s frontage, not those inside the dwelling. Third, prices respond more to nearby crime when real estate agents have more local experience. Crime also affects transactions beyond closing prices: some offenses lower asking prices or raise withdrawals without detectable closing-price discounts. House-price discounts alone may therefore understate homebuyers&rsquo; willingness to pay to avoid crime.</div><!-- ADDED 2026-11-20: JMP abstract from main.tex -->
-  </div><!-- /jmp-inner -->
-    <div style="border-top:0.5px solid #e4e2da;margin:1.1rem 0 0;"></div>
-  <div class="paper-card" style="background:none;border:0;box-shadow:none;padding:1.1rem 0 0;margin:0;">
+    <button class="abstract-toggle" onclick="toggle(this)" data-show="Abstract">Hide</button>
+    <div class="abstract-text open">I estimate how crime affects house prices in Chicago. Although homebuyers presumably care about crime, I find that only four of twenty-two offenses (homicide, burglary, narcotics, and vandalism) reduce home sale prices. I argue that limited information may help explain this pattern: crime affects prices only if buyers learn of an incident and update their beliefs about future crime. Three findings are consistent with this interpretation. First, price effects of crime are hyperlocal even though the predictability of crime is not. Second, these effects vary with incident visibility; for instance, burglary and narcotics discounts are concentrated among incidents at a home&rsquo;s frontage, not those inside the dwelling. Third, asking prices respond more to nearby crime when listing agents have more local experience. Crime also affects transactions beyond closing prices: some offenses lower asking prices or raise withdrawals without detectable closing-price discounts. House-price discounts alone may therefore understate homebuyers&rsquo; willingness to pay to avoid crime.</div>
+    <div class="paper-footer" style="gap:8px">
+      <a class="pdf-link" href="/files/Dhameja_Crime_House_Prices.pdf" target="_blank" rel="noopener">PDF</a>
+      <span style="color:#b4b2a9;font-size:13px">|</span>
+      <a class="pdf-link" href="/assets/projects/jmp/" target="_blank" rel="noopener">Interactive Results</a>
+    </div>
+    {% comment %} Fields/Methods rows hidden per request (restorable)
+    <div class="tag-row" style="margin-top: 10px;">
+      <span class="tag-label">Fields</span>
+      <span class="tag">Urban Economics</span>
+      <span class="tag">Housing Markets</span>
+      <span class="tag">Public Economics</span>
+    </div>
+    <div class="tag-row" style="margin-bottom: 0;">
+      <span class="tag-label">Methods</span>
+      <span class="tag tag--method">Repeat-Sales Design</span>
+      <span class="tag tag--method">Spatiotemporal Estimation</span>
+    </div>
+    {% endcomment %}
+  </div>
+
+  <!-- CHANGED 2026-12-22: two theme groups (was: Publications / Working Papers / Work in Progress); status pills kept on every paper -->
+  <div class="status-heading">Urban and Public Economics</div>
+  <div class="paper-group">
+
+  <div class="paper-card">
     <div class="paper-top">
       <h4 class="paper-title paper-title--sm">Do Crime Maps Change How House Prices Respond to Crime?</h4>
       <span class="status-pill pill-wip">Work in Progress</span>
@@ -266,33 +287,109 @@ author_profile: true
     <button class="abstract-toggle" onclick="toggle(this)">About</button>
     <div class="abstract-text">Trulia launched crime maps for Chicago in 2011; Realtor.com removed its crime maps in late 2021 and Trulia in early 2022. Using Chicago home sales matched to geocoded crime incidents, this paper studies whether these changes in what buyers see altered how crime is reflected in house prices.</div>
   </div>
-  <!-- ADDED 2026-11-21: transit WIP -->
-    <div style="border-top:0.5px solid #e4e2da;margin:1.1rem 0 0;"></div>
-  <div class="paper-card" style="background:none;border:0;box-shadow:none;padding:1.1rem 0 0;margin:0;">
-    <div class="paper-top">
-      <h4 class="paper-title paper-title--sm">Intercity Rail Access and Local Housing Markets</h4> <!-- CHANGED 2026-11-21: was "Intercity Transit Access and Rural Housing Markets" -->
-      <span class="status-pill pill-wip">Work in Progress</span>
-    </div>
-    <p class="research-q">Does losing an Amtrak stop change house prices, especially where it was the county&rsquo;s only stop?</p> <!-- CHANGED 2026-11-21: was "Does gaining or losing an intercity rail or bus stop change house prices in rural counties?" (no openings or bus data yet) -->
-    <button class="abstract-toggle" onclick="toggle(this)">About</button> <!-- ADDED 2026-11-21 -->
-    <div class="abstract-text">Amtrak has closed stations across the United States as routes were discontinued, rerouted, or shortened. I compile station closures since 1990, assign each station to its county, and link the closures to Federal Housing Finance Agency county house price indexes for 1985 to 2024. I compare house prices in counties that lost a station with counties in the same state that had no closure, using event-study estimators that allow for staggered timing, and separately examine rural counties and counties left with no Amtrak stop. Next, I will verify closure dates against Amtrak timetables and add station openings and intercity bus stops.</div>
-  </div>
-      <div style="border-top:0.5px solid #e4e2da;margin:1.1rem 0 0;"></div>
-  <div class="paper-card" style="background:none;border:0;box-shadow:none;padding:1.1rem 0 0;margin:0;">
+
+  <div class="paper-card">
     <div class="paper-top">
       <h4 class="paper-title paper-title--sm">Food Swamps: Urban Retail and Health</h4>
       <span class="status-pill pill-wip">Work in Progress</span>
     </div>
-    <p class="research-q">Do dollar stores change neighborhood food environments and residents&rsquo; obesity?</p> <!-- CHANGED 2026-11-21: was "Do dollar-store openings change..." --> <!-- CHANGED 2026-11-21: "metabolic health" -> "obesity" -->
+    <p class="research-q">Do dollar-store openings change neighborhood food environments and residents&rsquo; obesity?</p> <!-- CHANGED 2026-11-21: was "Do dollar-store rollouts affect metabolic health outcomes?" -->
     <button class="abstract-toggle" onclick="toggle(this)">About</button>
-    <div class="abstract-text">Dollar stores have become a primary food source in many low-income and rural communities, raising the question of what their presence means for health. Using geocoded SNAP-authorized retailers since 2007, I find that places with more dollar stores have higher obesity rates, in both neighborhood estimates and metropolitan survey data. Dietary data suggest one possible mechanism: food bought at convenience-type stores contains more calories and sugar and less protein than grocery-store food, with larger gaps for low-income shoppers. These stores are a broader category than dollar stores, so this evidence does not establish what dollar-store shoppers eat. To investigate whether access affects health, I examine Oklahoma City&rsquo;s 2019 restrictions on new dollar stores, which were followed by grocery entry and convenience-store exit. I am also exploring access to health records that follow the same people over time, using measured body mass index to test whether changes in nearby food options affect their weight.</div> <!-- CHANGED 2026-11-21: short generic abstract -> full abstract from live research page -->
+    <div class="abstract-text">Dollar stores have become a primary food source in many low-income and rural communities, raising the question of what their presence means for health. Using geocoded SNAP-authorized retailers since 2007, I find that places with more dollar stores have higher obesity rates, in both neighborhood estimates and metropolitan survey data. Dietary data suggest one possible mechanism: food bought at convenience-type stores contains more calories and sugar and less protein than grocery-store food, with larger gaps for low-income shoppers. These stores are a broader category than dollar stores, so this evidence does not establish what dollar-store shoppers eat. To investigate whether access affects health, I examine Oklahoma City&rsquo;s 2019 restrictions on new dollar stores, which were followed by grocery entry and convenience-store exit. I am also exploring access to health records that follow the same people over time, using measured body mass index to test whether changes in nearby food options affect their weight.</div>
+    {% comment %} Fields/Methods rows hidden per request (restorable)
+    <div class="tag-row" style="margin-top: 10px;">
+      <span class="tag-label">Fields</span>
+      <span class="tag">Health Economics</span>
+      <span class="tag">Urban Economics</span>
+      <span class="tag">Public Economics</span>
+    </div>
+    <div class="tag-row" style="margin-bottom: 0;">
+      <span class="tag-label">Methods</span>
+      <span class="tag tag--method">Event Studies / DiD</span>
+    </div>
+    {% endcomment %}
   </div>
-</div><!-- /housing panel: JMP + WIP -->
 
-  <div class="status-heading">Publications</div>
+  <div class="paper-card">
+    <div class="paper-top">
+      <h4 class="paper-title paper-title--sm">Social Context Matters: How Large Language Model Agents Reproduce Real-World Segregation Patterns in the Schelling Model</h4>
+      <span class="status-pill pill-wp">Working Paper</span>
+    </div>
+    <p class="coauthors">with Srikanth Iyer, Christopher Zosh, Yixin Ren, Mohammed Mahinur Alam, Carl Lipo, and Andreas Pape</p>
+    <button class="abstract-toggle" onclick="toggle(this)">Abstract</button>
+    <div class="abstract-text">We extend the Schelling segregation model by replacing traditional, rule-based agents with Large Language Model (LLM) agents that make residential decisions using natural language reasoning grounded in social context. To our knowledge, this is the first application that substitutes the mechanical agents of the Schelling model with LLM-driven agents. We compare LLM agent behavior across four social and two other contexts: Income (High vs. Low), Ethnic (Asian vs. Hispanic), Racial (White vs. Black), Political (Liberal vs. Conservative), two pairs of colors to serve as control groups, and a mechanical baseline (the standard Schelling model). We measure the resulting segregation via a Dissimilarity Index, which measures how dissimilar neighborhoods are in an overall geographical area. We find LLM agents partially reproduce empirical segregation patterns collected at the census block level and measured across counties.</div>
+    {% comment %} Fields/Methods rows hidden per request (restorable)
+    <div class="tag-row" style="margin-top: 10px;">
+      <span class="tag-label">Fields</span>
+      <span class="tag">Computational Social Science</span>
+      <span class="tag">Urban Economics</span>
+      <span class="tag">Artificial Intelligence</span>
+    </div>
+    <div class="tag-row" style="margin-bottom: 0;">
+      <span class="tag-label">Methods</span>
+      <span class="tag tag--method">Agent-Based Models</span>
+      <span class="tag tag--method">Large Language Model Agents</span>
+      <span class="tag tag--method">Schelling Segregation Model</span>
+    </div>
+    {% endcomment %}
+  </div>
 
-  <div class="paper-card"> <!-- CHANGED 2026-11-21: Publications in one panel (was separate cards) -->
-  <div class="paper-card" style="background:none;border:0;box-shadow:none;padding:0;margin:0;">
+  <div class="paper-card">
+    <div class="paper-top">
+      <h4 class="paper-title paper-title--sm">Cashing the Credit: Anomalous Billing and Firm Dynamics in Italy&rsquo;s Superbonus 110%</h4>
+      <span class="status-pill pill-wp">Working Paper</span>
+    </div>
+    <p class="coauthors">with Maurizio Fiaschetti, Marcello Graziano, and Davide Calandra</p>
+    <button class="abstract-toggle" onclick="toggle(this)">Abstract</button>
+    <div class="abstract-text">We study whether Italy&rsquo;s Superbonus 110% created incentives for anomalous billing by construction firms. The program subsidized home renovation through transferable tax credits, separating payment from verification of the underlying work. Using panel data on 66,920 Italian construction firms from 2015&ndash;2024 and the February 2023 closure of credit transfers to new projects, we find that firms with unusually high revenue per employee and elevated profit margins became substantially more common during the program, with the increase concentrated among firms that retained access to credit transfers. Predetermined bank-branch density also strongly predicts credit-driven firm formation, linking the response to local capacity to intermediate the credits. Because accounting data cannot distinguish inflated billing from legitimate price increases under subsidized demand, we interpret the evidence as anomalous rather than fraudulent billing.</div>
+    {% comment %} Fields/Methods rows hidden per request (restorable)
+    <div class="tag-row" style="margin-top: 10px;">
+      <span class="tag-label">Fields</span>
+      <span class="tag">Public Economics</span>
+      <span class="tag">Industrial Organization</span>
+    </div>
+    <div class="tag-row" style="margin-bottom: 0;">
+      <span class="tag-label">Methods</span>
+      <span class="tag tag--method">Distributional Analysis</span>
+      <span class="tag tag--method">Physical-Envelope Test (Fang&ndash;Gong)</span>
+      <span class="tag tag--method">Bank-Exposure Design</span>
+      <span class="tag tag--method">Event Study</span>
+    </div>
+    {% endcomment %}
+  </div>
+
+  <div class="paper-card">
+    <div class="paper-top">
+      <h4 class="paper-title paper-title--sm">The Effects of Diversity Statements in Faculty Hiring</h4>
+      <span class="status-pill pill-wp">Working Paper</span>
+    </div>
+    <p class="coauthors">with David Slichter</p>
+    <button class="abstract-toggle" onclick="toggle(this)">Abstract</button>
+    <div class="abstract-text">This project examines how mandatory diversity statements in faculty job applications influence hiring and student outcomes. Using comprehensive text from JOE and APSA postings linked to institution&ndash;year&ndash;discipline hiring records, we classify DEI-related requirements and estimate their effects using staggered-adoption DiD estimators with entropy-balancing weights.</div>
+    {% comment %} Fields/Methods rows hidden per request (restorable)
+    <div class="tag-row" style="margin-top: 10px;">
+      <span class="tag-label">Fields</span>
+      <span class="tag">Labor Economics</span>
+      <span class="tag">Higher Education</span>
+      <span class="tag">Personnel Economics</span>
+    </div>
+    <div class="tag-row" style="margin-bottom: 0;">
+      <span class="tag-label">Methods</span>
+      <span class="tag tag--method">Callaway and Sant'Anna</span>
+      <span class="tag tag--method">Difference-in-Differences</span>
+      <span class="tag tag--method">Entropy Balancing</span>
+      <span class="tag tag--method">Text Classification</span>
+    </div>
+    {% endcomment %}
+  </div>
+
+
+  </div>
+
+  <div class="status-heading">Methods</div>
+  <div class="paper-group">
+
+  <div class="paper-card">
     <div class="paper-top">
       <h4 class="paper-title paper-title--sm">Causal Forests versus Penalized Splines for Heterogeneous Treatment Effects</h4>
       <span class="status-pill pill-pub">Published</span>
@@ -301,10 +398,50 @@ author_profile: true
     <p class="journal"><a href="https://www.sciencedirect.com/science/article/pii/S0165176526004015" target="_blank" style="color:#672414;font-weight:500;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;">Economics Letters 268 (2026) 113205</a></p>
     <button class="abstract-toggle" onclick="toggle(this)">Abstract</button>
     <div class="abstract-text">This paper compares causal forests with varying-coefficient penalized spline estimators for heterogeneous treatment effects. We conduct simulations with randomized treatment assignment that vary heterogeneity, predictor dimension, and discrete nuisance structure. Performance is measured by out-of-sample mean squared error. Forests perform best in Wager&ndash;Athey designs with sharp treatment-effect transitions. Penalized splines dominate when heterogeneity is smooth, when the baseline mean and treatment effect differ in structure, and in mixed designs with continuous, binary, and group-level covariates. As group cardinality rises, forest performance deteriorates, while mgcv random-effect smooths handle group structure effectively and remain easy to implement.</div>
+    {% comment %} Fields/Methods rows hidden per request (restorable)
+    <div class="tag-row" style="margin-top: 10px;">
+      <span class="tag-label">Fields</span>
+      <span class="tag">Econometrics</span>
+      <span class="tag">Causal Inference</span>
+    </div>
+    <div class="tag-row" style="margin-bottom: 0;">
+      <span class="tag-label">Methods</span>
+      <span class="tag tag--method">Causal Forests</span>
+      <span class="tag tag--method">Penalized Splines</span>
+      <span class="tag tag--method">Monte Carlo Simulation</span>
+      <span class="tag tag--method">Heterogeneous Treatment Effects</span>
+    </div>
+    {% endcomment %}
   </div>
 
-    <div style="border-top:0.5px solid #e4e2da;margin:1.1rem 0 0;"></div>
-  <div class="paper-card" style="background:none;border:0;box-shadow:none;padding:1.1rem 0 0;margin:0;">
+  <div class="paper-card">
+    <div class="paper-top">
+      <h4 class="paper-title paper-title--sm">Monte-Carlo Tests for Identification and Validation of Stochastic Agent-Based Models</h4>
+      <span class="status-pill pill-rr">Revise &amp; Resubmit</span>
+    </div>
+    <p class="coauthors">with Christopher Zosh, Yixin Ren, Andreas Pape</p>
+    <p class="journal">Journal of Artificial Societies and Social Simulation</p>
+    <button class="abstract-toggle" onclick="toggle(this)">Abstract</button>
+    <div class="abstract-text">We develop a statistical framework for diagnosing parameter identifiability and uncertainty in stochastic agent-based models (ABMs). The approach combines Monte Carlo experiments with simulation-based confidence intervals, providing generalizable tools for calibration, validation, and sensitivity analysis in complex ABMs.</div>
+    {% comment %} Fields/Methods rows hidden per request (restorable)
+    <div class="tag-row" style="margin-top: 10px;">
+      <span class="tag-label">Fields</span>
+      <span class="tag">Computational Economics</span>
+      <span class="tag">Econometrics</span>
+    </div>
+    <div class="tag-row" style="margin-bottom: 0;">
+      <span class="tag-label">Methods</span>
+      <span class="tag tag--method">Agent-Based Models</span>
+      <span class="tag tag--method">Monte Carlo Simulation</span>
+      <span class="tag tag--method">Simulation-Based Inference</span>
+    </div>
+    {% endcomment %}
+    <div class="paper-footer">
+      <a class="pdf-link" href="https://chriszosh1.github.io/files/Agent-BasedEconometrics_MC_Zosh_et_al.pdf" target="_blank">PDF</a>
+    </div>
+  </div>
+
+  <div class="paper-card">
     <div class="paper-top">
       <h4 class="paper-title paper-title--sm">Comparing Human-Only, AI-Assisted, and AI-Led Teams on Assessing Research Reproducibility</h4>
       <div class="pill-stack">
@@ -315,67 +452,24 @@ author_profile: true
     <p class="coauthors">Brodeur et al.</p>
     <p class="journal"><a href="https://doi.org/10.1073/pnas.2524747123" target="_blank" style="color:#672414;font-weight:500;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;">Proceedings of the National Academy of Sciences 123 (22) e2524747123</a></p>
     <button class="abstract-toggle" onclick="toggle(this)">Abstract</button>
-    <div class="abstract-text">Large Language Models (LLMs) such as ChatGPT are transforming how scientists conduct and validate research, offering promise as tools to improve scientific reproducibility. However, computational reproducibility and error detection remain expensive and labor-intensive. We experimentally test how collaboration between researchers and LLM assistants influences the reproduction of quantitative social science findings across different levels of AI autonomy. We randomly assigned 288 researchers to 103 teams working under three conditions: human-only, AI-assisted (using ChatGPT as a collaborative tool), or AI-led (ChatGPT operating with minimal human oversight). Teams reproduced published results from leading social science journals, detected coding errors, and proposed robustness checks. Human-only and AI-assisted teams achieved comparable reproduction rates (94% vs. 91%) and performed similarly on most outcomes, except human-only teams identified significantly more major coding errors. Both substantially outperformed AI-led teams, which achieved only a 37% reproduction rate, detected fewer errors across all categories, proposed weaker robustness checks, and required more time. This autonomous approach, however, likely represents only a lower bound of AI capabilities. Despite rapid model advances, expert human judgment currently remains indispensable for reliable empirical verification. While AI assistance did not degrade most outcomes, it provided no measurable advantages and was associated with reduced detection of major errors. However, the 37% autonomous reproduction rate indicates that AI could provide value in settings where scale or cost constraints preclude human review of papers, even though general-purpose LLMs offer no immediate advantages for human-supervised verification.</div>
-  </div>
-  </div><!-- /publications panel -->
-
-  <div class="status-heading">Working Papers</div>
-
-  
-  <div class="paper-card"> <!-- CHANGED 2026-11-21: Working Papers in one panel (was separate cards) -->
-  <div class="paper-card" style="background:none;border:0;box-shadow:none;padding:0;margin:0;">
-    <div class="paper-top">
-      <h4 class="paper-title paper-title--sm">Monte-Carlo Tests for Identification and Validation of Stochastic Agent-Based Models</h4>
-      <span class="status-pill pill-rr">Revise &amp; Resubmit</span>
+    <div class="abstract-text" style="text-align: left;">Large Language Models (LLMs) such as ChatGPT are transforming how scientists conduct and validate research, offering promise as tools to improve scientific reproducibility. However, computational reproducibility and error detection remain expensive and labor-intensive. We experimentally test how collaboration between researchers and LLM assistants influences the reproduction of quantitative social science findings across different levels of AI autonomy. We randomly assigned 288 researchers to 103 teams working under three conditions: human-only, AI-assisted (using ChatGPT as a collaborative tool), or AI-led (ChatGPT operating with minimal human oversight). Teams reproduced published results from leading social science journals, detected coding errors, and proposed robustness checks. Human-only and AI-assisted teams achieved comparable reproduction rates (94% vs. 91%) and performed similarly on most outcomes, except human-only teams identified significantly more major coding errors. Both substantially outperformed AI-led teams, which achieved only a 37% reproduction rate, detected fewer errors across all categories, proposed weaker robustness checks, and required more time. This autonomous approach, however, likely represents only a lower bound of AI capabilities. Despite rapid model advances, expert human judgment currently remains indispensable for reliable empirical verification. While AI assistance did not degrade most outcomes, it provided no measurable advantages and was associated with reduced detection of major errors. However, the 37% autonomous reproduction rate indicates that AI could provide value in settings where scale or cost constraints preclude human review of papers, even though general-purpose LLMs offer no immediate advantages for human-supervised verification.</div>
+    {% comment %} Fields/Methods rows hidden per request (restorable)
+    <div class="tag-row" style="margin-top: 10px;">
+      <span class="tag-label">Fields</span>
+      <span class="tag">Computational Social Science</span>
+      <span class="tag">Research Methodology</span>
+      <span class="tag">AI</span>
     </div>
-    <p class="coauthors">with Christopher Zosh, Yixin Ren, Andreas Pape</p>
-    <p class="journal">Journal of Artificial Societies and Social Simulation</p>
-    <button class="abstract-toggle" onclick="toggle(this)">Abstract</button>
-    <div class="abstract-text">We develop a statistical framework for diagnosing parameter identifiability and uncertainty in stochastic agent-based models (ABMs). The approach combines Monte Carlo experiments with simulation-based confidence intervals, providing generalizable tools for calibration, validation, and sensitivity analysis in complex ABMs.</div>
-    <div class="paper-footer">
-      <a class="pdf-link" href="https://chriszosh1.github.io/files/Agent-BasedEconometrics_MC_Zosh_et_al.pdf" target="_blank">PDF &rarr;</a>
+    <div class="tag-row" style="margin-bottom: 0;">
+      <span class="tag-label">Methods</span>
+      <span class="tag tag--method">Human-AI Collaboration</span>
+      <span class="tag tag--method">Reproducibility Assessment</span>
     </div>
-  </div>
-      <div style="border-top:0.5px solid #e4e2da;margin:1.1rem 0 0;"></div>
-  <div class="paper-card" style="background:none;border:0;box-shadow:none;padding:1.1rem 0 0;margin:0;">
-    <div class="paper-top">
-      <h4 class="paper-title paper-title--sm">The Effects of Diversity Statements in Faculty Hiring</h4>
-      <span class="status-pill pill-wp">Working Paper</span>
-    </div>
-    <p class="coauthors">with David Slichter</p>
-    <button class="abstract-toggle" onclick="toggle(this)">Abstract</button>
-    <div class="abstract-text">This project examines how mandatory diversity statements in faculty job applications influence hiring and student outcomes. Using comprehensive text from JOE and APSA postings linked to institution&ndash;year&ndash;discipline hiring records, we classify DEI-related requirements and estimate their effects using staggered-adoption DiD estimators with entropy-balancing weights.</div>
+    {% endcomment %}
   </div>
 
-    <div style="border-top:0.5px solid #e4e2da;margin:1.1rem 0 0;"></div>
-  <div class="paper-card" style="background:none;border:0;box-shadow:none;padding:1.1rem 0 0;margin:0;">
-    <div class="paper-top">
-      <h4 class="paper-title paper-title--sm">Cashing the Credit: Anomalous Billing and Firm Dynamics in Italy&rsquo;s Superbonus 110%</h4>
-      <span class="status-pill pill-wp">Working Paper</span>
-    </div>
-    <p class="coauthors">with Maurizio Fiaschetti, Marcello Graziano, and Davide Calandra</p>
-    <button class="abstract-toggle" onclick="toggle(this)">Abstract</button>
-    <div class="abstract-text">We study whether Italy&rsquo;s Superbonus 110% created incentives for anomalous billing by construction firms. The program subsidized home renovation through transferable tax credits, separating payment from verification of the underlying work. Using panel data on 66,920 Italian construction firms from 2015&ndash;2024 and the February 2023 closure of credit transfers to new projects, we find that firms with unusually high revenue per employee and elevated profit margins became substantially more common during the program, with the increase concentrated among firms that retained access to credit transfers. Predetermined bank-branch density also strongly predicts credit-driven firm formation, linking the response to local capacity to intermediate the credits. Because accounting data cannot distinguish inflated billing from legitimate price increases under subsidized demand, we interpret the evidence as anomalous rather than fraudulent billing.</div>
-    <div class="paper-footer">
-      <!-- ADDED 2026-11-17: Superbonus PDF; replace files/Dhameja_Superbonus.pdf to update, link stays the same -->
-      <a class="pdf-link" href="/files/Dhameja_Superbonus.pdf" target="_blank">PDF &rarr;</a>
-    </div>
-  </div>
 
-  <!-- MOVED 2026-11-13: Schelling LLM paper, Work in Progress -> Working Papers (her request) -->
-    <div style="border-top:0.5px solid #e4e2da;margin:1.1rem 0 0;"></div>
-  <div class="paper-card" style="background:none;border:0;box-shadow:none;padding:1.1rem 0 0;margin:0;">
-    <div class="paper-top">
-      <h4 class="paper-title paper-title--sm">Social Context Matters: How Large Language Model Agents Reproduce Real-World Segregation Patterns in the Schelling Model</h4>
-      <span class="status-pill pill-wp">Working Paper</span>
-    </div>
-    <p class="coauthors">with Srikanth Iyer, Christopher Zosh, Yixin Ren, Mohammed Mahinur Alam, Carl Lipo, and Andreas Pape</p>
-    <button class="abstract-toggle" onclick="toggle(this)">Abstract</button>
-    <div class="abstract-text">We extend the Schelling segregation model by replacing traditional, rule-based agents with Large Language Model (LLM) agents that make residential decisions using natural language reasoning grounded in social context. To our knowledge, this is the first application that substitutes the mechanical agents of the Schelling model with LLM-driven agents. We compare LLM agent behavior across four social and two other contexts: Income (High vs. Low), Ethnic (Asian vs. Hispanic), Racial (White vs. Black), Political (Liberal vs. Conservative), two pairs of colors to serve as control groups, and a mechanical baseline (the standard Schelling model). We measure the resulting segregation via a Dissimilarity Index, which measures how dissimilar neighborhoods are in an overall geographical area. We find LLM agents partially reproduce empirical segregation patterns collected at the census block level and measured across counties.</div>
   </div>
-</div><!-- /working papers panel -->
-
-  <!-- MOVED 2026-11-20: Food Swamps WIP card moved into top block; empty Work in Progress panel removed -->
 
 </div>
 
