@@ -4,6 +4,7 @@ title: ""
 permalink: /cv-html-copy/
 sitemap: false
 author_profile: true
+robots: noindex, nofollow
 ---
 
 <style>

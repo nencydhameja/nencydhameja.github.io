@@ -5,6 +5,7 @@ layout: archive
 title: "Nency Dhameja"
 author_profile: true
 header: false
+robots: noindex, nofollow
 ---
 <style>
   body {
