@@ -202,7 +202,7 @@ author_profile: true
 <section class="cv-section">
   <h2>Conference Presentations</h2>
   <div class="cv-years">
-    <span class="cv-yr">2027</span><span>American Economic Association (AEA) (scheduled)</span><!-- CHANGED 2026-11-21: AREUEA line moved to Poster Presentations -->
+    <span class="cv-yr">2027</span><span>Western Economic Association International (WEAI), Association for Crime Economics (scheduled)<br>American Economic Association (AEA) (scheduled)</span><!-- CHANGED 2026-12-22: added WEAI 2027 A.C.E. session line; was only AEA. CHANGED 2026-11-21: AREUEA line moved to Poster Presentations -->
     <span class="cv-yr">2026</span><span>Western Economic Association International (WEAI)<br>Society for the Advancement of Behavioral Economics (SABE)<br>American Society of Health Economists (ASHEcon)<br>Midwest Economics Association (MEA)<br>American Economic Association (AEA)</span>
     <span class="cv-yr">2025</span><span>Southern Economic Association (SEA)<br>Western Economic Association International (WEAI)<br>Finger Lakes (FLX) Economics of Education Conference<br>Eastern Economic Association (EEA)</span>
     <span class="cv-yr">2024</span><span>Eastern Economic Association (EEA)</span>
