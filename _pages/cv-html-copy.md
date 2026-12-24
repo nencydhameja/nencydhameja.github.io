@@ -112,7 +112,7 @@ author_profile: true
 <div class="cv-wrap">
 <div class="cv-name">Nency Dhameja</div>
 
-<div class="cv-updated">Last Updated: October 2026</div>
+<div class="cv-updated">Last Updated: December 2026</div> <!-- CHANGED 2026-12-24: was "Last Updated: October 2026" -->
 
 <div class="cv-header-info">
   <div>Department of Economics<br>Binghamton University<br>4400 Vestal Parkway East<br>Binghamton, NY 13902, USA</div>
