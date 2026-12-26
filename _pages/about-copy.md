@@ -44,10 +44,7 @@ robots: noindex, nofollow
 <div class="jm-label">Job Market Paper</div>
 <div class="jm-title"><a href="/files/Dhameja_Crime_House_Prices.pdf" target="_blank" rel="noopener">When Does Crime Enter House Prices? Evidence from Chicago (PDF)</a></div><div class="jm-res"><a href="/assets/projects/jmp/" target="_blank" rel="noopener">Interactive Results</a></div>
 </div>
-<div class="jm-box"> <!-- CHANGED 2026-12-26: added Work in Progress panel (crime maps, intercity rail) -->
-<div class="jm-label">Work in Progress</div>
-<div class="jm-title"><a href="/research/">Do Crime Maps Change How House Prices Respond to Crime?</a></div>
-<div class="jm-title" style="margin-top:0.6em"><a href="/research/">Intercity Rail Access and Local Housing Markets</a></div>
+<!-- CHANGED 2026-12-26: Work in Progress panel (crime maps, intercity rail) added then removed per her call -->
 </div>
 <ul>
 <li class="jm-cv"><a href="/files/Nency_Dhameja_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a></li>
